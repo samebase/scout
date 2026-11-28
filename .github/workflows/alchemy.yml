@@ -17,7 +17,7 @@ permissions:
 
 jobs:
   alchemy:
-    uses: samebase/samebase/.github/workflows/alchemy-deploy.yml@d933d422bda08ba160a775708baf08fe43eccbb9
+    uses: samebase/samebase/.github/workflows/alchemy-deploy.yml@01d2bd218777c0a049310b61c7f19260a12b616d
     permissions:
       contents: read
       pull-requests: write
