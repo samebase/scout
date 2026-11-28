@@ -17,12 +17,13 @@ Cloudflare, and the dashboard overrides `CONVEX_SITE_URL` to it. Those settings 
 outside the stack. Alchemy sets production `SITE_URL` and the stack's public URL to
 `https://scout.samebase.com`. `CONVEX_CLOUD_URL` keeps its default backend URL.
 
-`.github/workflows/alchemy.yml` runs the stack from the repository root:
+`.github/workflows/alchemy.yml` calls the shared deploy workflow of samebase/samebase, which runs
+the stack from the repository root and records each deploy as a GitHub deployment:
 
 - A push to `main` deploys stage `prod`. The stack adopts the existing production deployment
   and retains it when the stack is destroyed.
 - A pull request from this repository deploys stage `pr-<number>`, with a Convex preview of the
-  same name. The stack comments its URLs on the pull request. The preview command sets `SITE_URL`
+  same name. One comment on the pull request shows its stacks. The preview command sets `SITE_URL`
   to the preview's site before the hosting deployment and seeds the development password account
   after it.
 - Closing the pull request destroys its stage and deletes its preview. The existing Convex
@@ -50,8 +51,8 @@ URL plus `/oauth-client.json`. The file names one return address, the site URL p
 `/auth/hub/callback`. In production both are on `https://scout.samebase.com`, the
 `CONVEX_SITE_URL` that the dashboard sets, so the broker's sign-in page names scout.samebase.com.
 
-Each stage has one queue shared by deployment and cleanup. Before deployment,
-`scripts/verify-deployment-head.ts` checks that the checkout is still the head of the branch.
+Each stage has one queue shared by deployment and cleanup. Before deployment, the shared workflow
+checks that the checkout is still the head of the branch.
 GitHub CI runs `pnpm run check` separately. Deployment does not repeat it.
 
 The team's `alchemy-state-store` Convex project stores the stack state. Its `samebase.run` output
