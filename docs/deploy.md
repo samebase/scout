@@ -36,9 +36,10 @@ workflow.
 
 The production job uses `CLOUDFLARE_ACCOUNT_ID` and the repository secret `CLOUDFLARE_API_TOKEN`
 to manage the buckets and to mint production's email-sending token. That CI token,
-`scout-alchemy`, needs its R2 permission and Account API Tokens Write. Pull request jobs
-receive no Cloudflare token. Scout continues using its existing bucket-scoped S3 credentials in
-Convex.
+`scout-alchemy`, needs its R2 permission and Account API Tokens Write. Every job, also a pull
+request job, reads and writes the stack state with the same token, which needs Workers Scripts
+Edit, Account Settings Read, and Secrets Store Edit for that. Scout continues using its existing
+bucket-scoped S3 credentials in Convex.
 
 Stage `prod` mints the account API token `scout production email sending`, with only Email
 Sending Write, and retains it when the stack is destroyed. See `EMAIL_SETUP.md`.
@@ -55,7 +56,7 @@ Each stage has one queue shared by deployment and cleanup. Before deployment, th
 checks that the checkout is still the head of the branch.
 GitHub CI runs `pnpm run check` separately. Deployment does not repeat it.
 
-The team's `alchemy-state-store` Convex project stores the stack state. Its `samebase.run` output
+The Cloudflare account's state store (`alchemy-state-store`) holds the stack state. Its `samebase.run` output
 records the repository, stack file, branch, commit, pull request, and workflow run for Samebase's
 repository overview. `SCOUT_COMMIT` is a deployment input so a change outside `apps/scout` also
 deploys. Alchemy manages `SCOUT_COMMIT` on each deployment, plus
