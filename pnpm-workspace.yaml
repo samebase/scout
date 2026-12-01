@@ -23,6 +23,9 @@ allowBuilds:
 overrides:
   # guarded-fetch pins an older Undici release with patched request-validation flaws.
   "guarded-fetch>undici": 7.30.1
+  # @ai-sdk/mcp and shadcn resolve cross-spawn 7.0.6; 7.1.2 fixes GHSA-ghv9-86vm-4v8m
+  # (2026-12-01).
+  cross-spawn: 7.1.2
   # convex-helpers resolves hono 4.13.13; 4.13.16 fixes GHSA-4m76-xfj5-7975, GHSA-h7mg-cq63-vhpq
   # and the other advisories that `pnpm audit --prod` reports. Remove when convex-helpers resolves
   # 4.13.16 or later.
