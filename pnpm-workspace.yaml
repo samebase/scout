@@ -30,6 +30,8 @@ overrides:
   # and the other advisories that `pnpm audit --prod` reports. Remove when convex-helpers resolves
   # 4.13.16 or later.
   hono: 4.13.16
+  # ws 8.23.0 fixes GHSA-37g9-w4hg-h9qr (2026-12-01).
+  ws: 8.23.0
   vite@*: "catalog:"
 catalog:
   vite: npm:@voidzero-dev/vite-plus-core@1.3.0
