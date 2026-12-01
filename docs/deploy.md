@@ -56,7 +56,7 @@ Each stage has one queue shared by deployment and cleanup. Before deployment, th
 checks that the checkout is still the head of the branch.
 GitHub CI runs `pnpm run check` separately. Deployment does not repeat it.
 
-The Cloudflare account's state store (`alchemy-state-store`) holds the stack state. Its `samebase.run` output
+The Cloudflare account's state store (`alchemy-state-store`) holds the stack state. Its `__deployment_run__` output
 records the repository, stack file, branch, commit, pull request, and workflow run for Samebase's
 repository overview. `SCOUT_COMMIT` is a deployment input so a change outside `apps/scout` also
 deploys. Alchemy manages `SCOUT_COMMIT` on each deployment, plus
