@@ -26,6 +26,10 @@ overrides:
   # @ai-sdk/mcp and shadcn resolve cross-spawn 7.0.6; 7.1.2 fixes GHSA-ghv9-86vm-4v8m
   # (2026-12-01).
   cross-spawn: 7.1.2
+  # posthog-js resolves dompurify 3.4.17; 3.4.18 fixes GHSA-qm7q-q8h9-jg8q (2026-12-03).
+  dompurify: 3.4.18
+  # just-bash resolves fast-xml-parser 5.12.0; 5.12.1 fixes GHSA-7cfw-w2rf-f3jc (2026-12-03).
+  fast-xml-parser: 5.12.1
   # convex-helpers resolves hono 4.13.13; 4.13.16 fixes GHSA-4m76-xfj5-7975, GHSA-h7mg-cq63-vhpq
   # and the other advisories that `pnpm audit --prod` reports. Remove when convex-helpers resolves
   # 4.13.16 or later.
@@ -44,6 +48,23 @@ peerDependencyRules:
 minimumReleaseAgeExclude:
   # Our own releases, which this repository may install as soon as they are published.
   - "@samebase/*"
+  # Alchemy 2.0.0-beta.88 (published 2026-12-03 01:45 to 01:54 UTC) and the distilled 1.0.0-rc.23
+  # clients it needs (2026-12-03 00:35 to 00:44 UTC). Remove after 2026-12-04 01:54 UTC.
+  - "@alchemy.run/acme@2.0.0-beta.88"
+  - "@alchemy.run/cloudflare-runtime@2.0.0-beta.88"
+  - "@alchemy.run/cloudflare@2.0.0-beta.88"
+  - "@alchemy.run/docker@2.0.0-beta.88"
+  - "@alchemy.run/node-utils@2.0.0-beta.88"
+  - "@alchemy.run/sql@2.0.0-beta.88"
+  - "@distilled.cloud/acme@1.0.0-rc.23"
+  - "@distilled.cloud/aws4signer@1.0.0-rc.23"
+  - "@distilled.cloud/aws@1.0.0-rc.23"
+  - "@distilled.cloud/cloudflare@1.0.0-rc.23"
+  - "@distilled.cloud/convex@1.0.0-rc.23"
+  - "@distilled.cloud/core@1.0.0-rc.23"
+  - "@distilled.cloud/iceberg@1.0.0-rc.23"
+  - "@distilled.cloud/s3@1.0.0-rc.23"
+  - alchemy@2.0.0-beta.88
 patchedDependencies:
   # Adds deleteUser to the Convex Auth 2 core and password components, which account deletion
   # calls, and lets the Resend test stub type-check under exactOptionalPropertyTypes. Remove when
