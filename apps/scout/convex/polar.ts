@@ -1,4 +1,4 @@
-import { createPolar, webhooks } from "@polar-sh/sdk/2026-04";
+import { createPolar, webhooks } from "@polar-sh/sdk/2026-10";
 import { v } from "convex/values";
 import { action } from "./functions";
 import type { ActionCtx } from "./_generated/server";

@@ -42,8 +42,8 @@ Tax-only refunds do not revoke credits. A fully discounted order grants its pack
 once and displays as paid, not refunded. Older paid records without the saved net
 amount use their original full price, because discounts were previously rejected.
 
-Polar documents these amounts in [checkout responses](https://polar.sh/docs/api-reference/2026-04/checkouts/create-checkout-session)
-and [paid-order webhooks](https://polar.sh/docs/api-reference/2026-04/order_paid).
+Polar documents these amounts in [checkout responses](https://polar.sh/docs/api-reference/2026-10/checkouts/create-checkout-session)
+and [paid-order webhooks](https://polar.sh/docs/api-reference/2026-10/order_paid).
 
 ## Rollout
 
