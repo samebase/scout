@@ -52,7 +52,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "convex": "^1.48.0",
-    "convex-helpers": "^0.1.128",
+    "convex-helpers": "^0.1.138",
     "firecrawl": "^4.58.0",
     "hls.js": "^1.7.3",
     "just-bash": "3.6.0",
